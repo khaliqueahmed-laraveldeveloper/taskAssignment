@@ -11,7 +11,7 @@
 
             <div class="modal-body">
 
-                <form method="POST" action="/tasks/save" id="taskForm">
+                <form method="POST" action="{{ route('tasks.store') }}" id="taskForm">
                     @csrf
 
                     <input type="hidden" name="taskId" id="taskId">

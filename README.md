@@ -1,58 +1,124 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# Task Manager Application
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+### introduction:
+I develop this application with **Laravel 13.8.0** and **v8.5.4**. This is just an interview based coding assignment.This application provides an interface for creating, editing, deleting, and organizing tasks with project based categorization and drag and drop priority reordering.I use CDN of sortable js and Bootstrap 5 for quick use.I use update version and meta variable so those will be use as fillable moreover i try to keep the thing simple and use all possible concept in this project i can use.
+## Importent Note:
+You must need to seed the db for some project value for testing on the base of project task will be created and system work.
+Here i am using CDNs so make sure these working perfectly spcily js.
 
-## About Laravel
+# Installation & Setup
+## Requirements
+- PHP 8.3 or higher
+- Composer installed
+- MySQL 5.7 or higher
+- Node.js 18 or above
+- Setup Steps
+## Todo Steps
+First, go into the project folder
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+Then install PHP dependencies:
+composer install
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+Create environment file and generate app key:
+cp .env.example .env
+php artisan key:generate
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+Now configure database inside .env file:
+DB_CONNECTION=mysql
+DB_HOST=127.0.0.1
+DB_PORT=3306
+DB_DATABASE=taskmanager
+DB_USERNAME=root
+DB_PASSWORD=your_password
 
-## Learning Laravel
+Create database in MySQL:
+mysql -u root -p
+CREATE DATABASE taskmanager;
+exit
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+Run migrations:
+php artisan migrate
 
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+Run seeders for defult Projects information (Importent)
+php artisan db:seed
 
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
+Install frontend dependencies:
+npm install
 
-## Agentic Development
+Build assets:
+For development:
 
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
+npm run build
 
-```bash
-composer require laravel/boost --dev
+Run the project:
+php artisan serve
 
-php artisan boost:install
-```
+Open in browser:
+http://localhost:8000
 
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
+###For production:
+Deployment Guide
+Upload project to server
 
-## Contributing
+cd /var/www
+copy the project in your server folder and move in that one folder
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+Install dependencies
 
-## Code of Conduct
+composer install --no-dev --optimize-autoloader
+npm install
+npm run build
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+Setup environment
 
-## Security Vulnerabilities
+cp .env.example .env
+php artisan key:generate
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+Then update database credentials inside .env file.
 
-## License
+Run migrations
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+php artisan migrate --force
+php artisan db:seed --force
+
+Set permissions
+
+chmod -R 775 storage bootstrap/cache
+chown -R www-data:www-data /var/www/taskmanager
+
+Web server setup
+
+For Nginx, set root to:
+.../taskmanager/public
+
+For Apache, set document root to:
+.../taskmanager/public
+
+Make sure rewrite rules are enabled.
+
+
+## Features:
+
+### Core Features 
+- **Create Tasks**: Add new tasks with name, priority, and project assignment
+- **Edit Tasks**: Modify task details through a modal interface
+- **Delete Tasks**: Remove tasks with confirmation dialog for safety
+- **Drag & Drop Reordering**: Intuitively reorder tasks to set priorities (drag to move tasks up/down)
+- **Auto Priority Update**: Priority numbers automatically update based on task position
+- **Timestamps**: All tasks include created at and updated at timestamps
+- **MySQL Database**: Using mysql db storage with proper relational structure
+
+- **Project Management**: Assign tasks to different projects
+- **Project Filtering**: View tasks filtered by project using a dropdown selector
+- **Relational Database**: Proper foreign key constraints with cascade delete
+- **Responsive Design**: Bootstrap 5 styling with mobile-friendly interface
+
+
+
+### Technology Stack
+- **Framework**: Laravel 13.7+ (latest version)
+- **PHP**: 8.5+ (with strict typing support and also for meta variable use)
+- **Database**: MySQL 5.7+
+- **Frontend**: Bootstrap 5.3.3, Sortable.js (drag & drop)
+- **Build Tool**: Vite
+- **Testing**: Pest PHP

@@ -7,6 +7,7 @@ Route::get('/', function () {
     return redirect()->route('tasks.index');
 });
 
-Route::resource('tasks', TaskController::class)->except([
-    'create', 'show', 'edit'
+Route::resource('tasks', TaskController::class)->only([
+    'index', 'store','destroy'
 ]);
+Route::post('/tasks/reorder', [TaskController::class, 'reorder'])->name('tasks.reorder');
